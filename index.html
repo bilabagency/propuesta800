@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Propuesta de trabajo | bi.lab Agency</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #161517;
+            --gold: #DFD6B5;
+            --violet: #5241B0;
+            --magenta: #BC65DE;
+            --cream: #FDFAF0;
+            --text-grey: #a0a0a0;
+            --font-title: 'Quicksand', sans-serif;
+            --font-body: 'Archivo', sans-serif;
+            --container-width: 1240px;
+        }
+
+        /* Reset y Estilo Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { background-color: var(--bg-dark); color: var(--cream); font-family: var(--font-body); overflow-x: hidden; width: 100%; -webkit-font-smoothing: antialiased; }
+
+        #neural-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.35; pointer-events: none; transition: opacity 0.2s ease-out; }
+
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 700; line-height: 1.1; text-align: center; }
+        p { color: var(--text-grey); line-height: 1.6; text-align: center; text-wrap: pretty; }
+        
+        .highlight-text { background: linear-gradient(90deg, var(--cream) 0%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-title { font-size: 2.8rem; margin-bottom: 60px; text-align: center; }
+
+        /* Header Logo Centrado */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 25px 0; transition: 0.4s; }
+        header .container { display: flex; justify-content: center; align-items: center; }
+        header.scrolled { background: rgba(10, 10, 12, 0.95); backdrop-filter: blur(15px); padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo img { height: 45px; display: block; }
+
+        /* Hero */
+        .hero { height: 95vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 80px; }
+        .hero-title { font-size: 4.8rem; margin-bottom: 25px; max-width: 950px; }
+        .hero-subtitle { font-size: 1.6rem; max-width: 800px; margin: 0 auto 40px auto; color: var(--cream); }
+        .btn-cta-wrapper { display: flex; justify-content: center; width: 100%; }
+
+        .btn-cta { display: inline-flex; align-items: center; justify-content: center; padding: 16px 35px; background: rgba(223, 214, 181, 0.05); border: 1px solid var(--gold); color: var(--gold); border-radius: 50px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .btn-cta:hover { color: var(--bg-dark); background: var(--gold); box-shadow: 0 0 30px rgba(223, 214, 181, 0.4); }
+
+        /* Servicios */
+        .services-section { padding: 120px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px; }
+        
+        .service-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 45px 35px; border-radius: 24px; transition: 0.4s; backdrop-filter: blur(10px); display: flex; flex-direction: column; text-align: left; }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--gold); background: rgba(255,255,255,0.04); }
+        .service-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; text-align: left; }
+        .service-card h3 { font-size: 1.6rem; margin-bottom: 20px; color: var(--gold); text-align: left; }
+        .service-card p { text-align: left; margin-bottom: 20px; color: var(--cream); font-weight: 500; font-size: 0.95rem; }
+        
+        .service-card ul { list-style: none; flex-grow: 1; }
+        .service-card li { margin-bottom: 12px; color: var(--text-grey); display: flex; align-items: flex-start; gap: 12px; text-align: left; font-size: 1rem; }
+        .service-card li i { color: var(--magenta); margin-top: 5px; flex-shrink: 0; }
+
+        .btn-gpt { background: linear-gradient(45deg, var(--violet), var(--magenta)); border: none; color: white; margin-top: 20px; width: 100%; font-weight: 700; }
+
+        /* Estructura de Inversión */
+        .investment-section { padding: 120px 0; position: relative; z-index: 5; }
+        .investment-grid { display: grid; grid-template-columns: 1fr; max-width: 800px; margin: 0 auto; }
+        .invest-card-premium { background: rgba(22, 21, 23, 0.8); border: 1px solid var(--gold); padding: 60px 40px; border-radius: 32px; backdrop-filter: blur(20px); transition: 0.5s ease; text-align: center; position: relative; overflow: hidden; }
+        .invest-card-premium::before { content: "PLAN COMPLETO"; position: absolute; top: 20px; right: -35px; background: var(--gold); color: var(--bg-dark); padding: 5px 40px; transform: rotate(45deg); font-weight: 800; font-size: 0.7rem; }
+        
+        .price-main { font-size: 5rem; font-weight: 800; color: #fff; margin: 20px 0; text-align: center; }
+        .price-main span { font-size: 1.2rem; color: var(--gold); margin-left: 5px; font-weight: 400; }
+
+        .invest-detail-list { list-style: none; margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .invest-detail-list li { color: var(--text-grey); display: flex; align-items: center; gap: 15px; text-align: left; }
+        .invest-detail-list li i { color: var(--gold); }
+        .meta-note { font-size: 0.9rem; color: var(--magenta); margin-top: 35px; font-weight: 600; text-align: center; }
+
+        /* Final */
+        .bottom-section { padding: 150px 0; text-align: center; }
+        .bottom-section h2 { font-size: 5rem; margin-bottom: 20px; }
+        .bottom-section p { font-size: 1.5rem; max-width: 700px; margin: 0 auto; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero { padding-top: 120px; height: auto; min-height: 70vh; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { padding: 35px 25px; }
+            .price-main { font-size: 3.5rem; }
+            .bottom-section h2 { font-size: 3rem; }
+            .invest-detail-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="neural-canvas"></canvas>
+
+    <header id="navbar">
+        <div class="container">
+            <div class="logo"><img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/648WK3qUUy8DeS9NGDVH/media/2ab0c314-516c-4f26-8ad8-e35db41baf1b.png" alt="bi.lab"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Propuesta de <span class="highlight-text">trabajo.</span></h1>
+            <p class="hero-subtitle">Máxima ejecución, acompañamiento diario y optimización constante de tu estrategia comercial digital.</p>
+            <div class="btn-cta-wrapper"><a href="#detalles" class="btn-cta">Ver Plan Completo <i class="fa-solid fa-arrow-down" style="margin-left:10px;"></i></a></div>
+        </div>
+    </section>
+
+    <section id="detalles" class="services-section">
+        <div class="container">
+            <h2 class="section-title highlight-text">Abordaje Integral Real Estate</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>1. Onboarding y Configuración</h3>
+                    <p>Infraestructura digital lista para operar y escalar.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Revisión y control del Portfolio Comercial de Meta.</li>
+                        <li><i class="fa-solid fa-check"></i> Conexión de WhatsApp al CRM y activos de Meta.</li>
+                        <li><i class="fa-solid fa-check"></i> Selección conjunta de propiedades a promocionar.</li>
+                        <li><i class="fa-solid fa-check"></i> Definición de presupuesto de pauta publicitaria.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" style="border: 1px solid var(--magenta); background: rgba(188, 101, 222, 0.03);">
+                    <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                    <h3>2. Contenidos Inmobiliarios</h3>
+                    <p>Embudo publicitario (venta/captación) y embudo orgánico (autoridad).</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Guionado estratégico conjunto con estructuras probadas.</li>
+                        <li><i class="fa-solid fa-check"></i> Edición, organización y postproducción audiovisual.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>GPT Personalizado</strong> para guiones 24/7.</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Asistencia diaria humana</strong> para ajustes y mejoras.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>3. Publicidad en Meta Ads</h3>
+                    <p>Gestión y monitoreo profesional de tus campañas.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Lanzamiento y gestión a cargo del equipo de bi.lab.</li>
+                        <li><i class="fa-solid fa-check"></i> Monitoreo constante del presupuesto acordado.</li>
+                        <li><i class="fa-solid fa-check"></i> Optimización continua según rendimiento comercial.</li>
+                        <li><i class="fa-solid fa-check"></i> Foco en captación estratégica y venta.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>4. CRM y Automatizaciones</h3>
+                    <p>Diseño y soporte avanzado en tu gestión de clientes.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Diseño de pipelines de venta y captación.</li>
+                        <li><i class="fa-solid fa-check"></i> Implementación de flujos de trabajo automáticos.</li>
+                        <li><i class="fa-solid fa-check"></i> 3 llamadas de entrenamiento (grabadas).</li>
+                        <li><i class="fa-solid fa-check"></i> <strong>Asistencia diaria</strong> para mejoras del sistema.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>5. Estrategia y Coaching</h3>
+                    <p>Integración total de bi.lab en tu operación diaria.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> 1 llamada mensual con los socios de bi.lab.</li>
+                        <li><i class="fa-solid fa-check"></i> Coaching estratégico y orden de procesos comerciales.</li>
+                        <li><i class="fa-solid fa-check"></i> Revisión del mensaje de venta y captación.</li>
+                        <li><i class="fa-solid fa-check"></i> Acceso vía WhatsApp al equipo en horario laboral.</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3>6. Recursos Educativos</h3>
+                    <p>Librería de recursos disponible permanentemente.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Tutoriales de uso correcto y gestión en CRM.</li>
+                        <li><i class="fa-solid fa-check"></i> Guiones tipo para venta y captación estratégica.</li>
+                        <li><i class="fa-solid fa-check"></i> Definición de Avatars de públicos objetivos.</li>
+                        <li><i class="fa-solid fa-check"></i> Videos explicativos de flujos de automatización.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="investment-section">
+        <div class="container">
+            <h2 class="section-title">Estructura de Inversión</h2>
+            <div class="investment-grid">
+                <div class="invest-card-premium">
+                    <span class="section-tag" style="color: var(--gold); font-weight: 700; letter-spacing: 2px;">HONORARIOS MENSUALES</span>
+                    <div class="price-main">800<span>USD</span></div>
+                    <p style="color: var(--cream);">Plan de acompañamiento estratégico diario y ejecución técnica completa.</p>
+                    <ul class="invest-detail-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Todo lo incluido en Plan Standard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Asistencia diaria Audiovisual y CRM</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Embudo Publicitario + Embudo Orgánico</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Coaching Mensual de Crecimiento</li>
+                    </ul>
+                    <p class="meta-note">+ Inversión en pauta publicitaria (Meta Ads).<br>Contamos con tarjeta de crédito en EEUU (sin impuestos para tu pauta).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-section">
+        <div class="container">
+            <h2 class="highlight-text">¿Escalamos tu negocio?</h2>
+            <p>Delegá la operación técnica y digital para enfocarte en lo que mejor hacés: cerrar operaciones inmobiliarias.</p>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 0; border-top: 1px solid rgba(255,255,255,0.05); text-align: center;">
+        <p style="color: #666;">&copy; 2026 bi.lab Agencia. Business Intelligence para Real Estate.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            const canvas = document.getElementById('neural-canvas');
+            if (window.scrollY > 50) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+            let opacity = 0.35 - (window.scrollY / 1000);
+            canvas.style.opacity = Math.max(0, opacity);
+        });
+
+        gsap.from(".hero-title", { duration: 1.5, y: 70, opacity: 0, ease: "power4.out" });
+
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+        function resize() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        class Particle { constructor() { this.x = Math.random() * width; this.y = Math.random() * height; this.vx = (Math.random() - 0.5) * 0.4; this.vy = (Math.random() - 0.5) * 0.4; } update() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > width) this.vx *= -1; if (this.y < 0 || this.y > height) this.vy *= -1; } }
+        for(let i=0; i<60; i++) particles.push(new Particle());
+        function animate() { ctx.clearRect(0,0,width,height); particles.forEach(p => { p.update(); ctx.fillStyle = 'rgba(223, 214, 181, 0.4)'; ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI*2); ctx.fill(); }); requestAnimationFrame(animate); }
+        animate();
+    </script>
+</body>
+</html>
